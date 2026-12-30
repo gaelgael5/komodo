@@ -41,7 +41,19 @@ Dans l'UI Komodo :
 > s'authentifient en direct avec le compte. Une clé d'API `svc-agents` ne
 > sert qu'au mode stdio (voir plus bas).
 
-## 2. Déployer le serveur MCP (sur l'hôte du Core)
+## 2. Déployer le serveur MCP
+
+Le serveur est la stack `komodo-mcp`, déclarée dans
+[`../syncs/stacks.toml`](../syncs/stacks.toml) : Komodo clone ce dépôt sur
+l'hôte, écrit `mcp/mcp.env` et lance `mcp/compose.yaml`.
+
+1. **Settings → Variables** : créer `KOMODO_MCP_KOMODO_URL`, l'URL du Core vue
+   depuis le conteneur MCP (ex. `http://192.168.1.10:9120`).
+2. Exécuter le Resource Sync, après relecture des changements proposés
+   (voir [`../syncs/README.md`](../syncs/README.md)).
+3. Ouvrir la stack `komodo-mcp` et cliquer sur **Deploy**.
+
+Secours, si Komodo est indisponible (sur l'hôte) :
 
 ```bash
 ./dev-deploy.sh mcp          # questions : URL du Core, port
@@ -80,7 +92,7 @@ Un client local peut lancer le serveur en stdio avec une clé d'API de
       "command": "docker",
       "args": ["run", "--rm", "-i", "-e", "MCP_TRANSPORT=stdio",
                "-e", "KOMODO_URL", "-e", "KOMODO_API_KEY", "-e", "KOMODO_API_SECRET",
-               "ghcr.io/mp-tool/komodo-mcp-server:1"],
+               "ghcr.io/gaelgael5/komodo-mcp-server:1.5.0"],
       "env": {
         "KOMODO_URL": "http://<ip-du-core>:9120",
         "KOMODO_API_KEY": "<clé>",
@@ -98,11 +110,12 @@ garder minimales.
 
 ## Mise à jour
 
-`scripts/update.sh` sur l'hôte met aussi à jour le serveur MCP si
-`mcp/mcp.env` est présent. L'image est épinglée sur le tag majeur `1`.
+Changer `KOMODO_MCP_IMAGE_TAG` dans [`../syncs/stacks.toml`](../syncs/stacks.toml),
+exécuter le Resource Sync, puis **Deploy** sur la stack. `scripts/update.sh`
+ne touche pas au serveur MCP.
 
 ## Révocation
 
 - Couper tous les agents : désactiver le compte `svc-agents` dans l'UI
-  (ou arrêter la stack : `docker compose -p komodo-mcp -f mcp/compose.yaml --env-file mcp/mcp.env down`).
+  (ou **Stop** sur la stack `komodo-mcp`).
 - Révoquer un seul agent en stdio : supprimer sa clé d'API.

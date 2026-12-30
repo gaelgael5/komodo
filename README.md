@@ -48,7 +48,7 @@ Dépôt d'installation et de configuration de [Komodo v2](https://komo.do)
 ├── scripts/
 │   ├── bootstrap-core.sh     # première installation du Core
 │   ├── add-periphery.sh      # enrôler un nouvel hôte
-│   ├── deploy-mcp.sh         # déployer le serveur MCP (agents IA)
+│   ├── deploy-mcp.sh         # secours : déployer le serveur MCP sans Komodo
 │   ├── update.sh             # pull + redéploiement
 │   └── backup-restore.md     # sauvegarde / restauration de la base
 ├── .sops.yaml                # destinataire age des secrets
@@ -229,8 +229,8 @@ puis commiter.
 ## 7. Agents IA (serveur MCP)
 
 Les agents IA pilotent Komodo via un serveur MCP HTTP déployé par ce dépôt
-([`mcp/`](mcp/README.md), basé sur
-[`MP-Tool/komodo-mcp-server`](https://github.com/MP-Tool/komodo-mcp-server)).
+([`mcp/`](mcp/README.md), image du fork
+[`gaelgael5/komodo-mcp-server`](https://github.com/gaelgael5/komodo-mcp-server)).
 Trois couches de protection : **permissions du compte Komodo dédié**
 (`svc-agents`, le vrai garde-fou), **surface d'outils réduite** aux niveaux
 `komodo:read` + `komodo:operate` (les outils `komodo:admin`, le terminal
@@ -241,7 +241,8 @@ En résumé (procédure détaillée dans [`mcp/README.md`](mcp/README.md)) :
 
 1. créer l'utilisateur `svc-agents` dans l'UI et ses permissions minimales
    via le groupe `agents-ia` ([`syncs/users.toml`](syncs/users.toml)) ;
-2. sur l'hôte du Core : `./dev-deploy.sh mcp` puis `scripts/deploy-mcp.sh` ;
+2. déployer la stack `komodo-mcp` depuis Komodo
+   ([`syncs/stacks.toml`](syncs/stacks.toml)) ;
 3. connecter le client, ex. :
    `claude mcp add --transport http komodo http://<ip>:8000/mcp`
    puis s'authentifier avec le compte `svc-agents`.

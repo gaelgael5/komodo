@@ -7,17 +7,20 @@
 # Komodo via son API, chacun avec son propre compte Komodo (auth activée).
 #
 # Écarts volontaires par rapport au fichier officiel :
-#   - image épinglée sur le tag majeur "1" (pas de latest) ;
-#   - configuration par fichier d'env mcp.env généré par ../dev-deploy.sh mcp ;
+#   - image construite depuis le fork gaelgael5/komodo-mcp-server (correctifs
+#     de dépendances), épinglée sur une version exacte (pas de latest) ;
+#   - configuration par fichier d'env mcp.env, écrit par Komodo (stack
+#     komodo-mcp de ../syncs/stacks.toml) ou par ../dev-deploy.sh mcp (secours) ;
 #   - surface d'outils réduite aux niveaux komodo:read + komodo:operate
 #     (exclusions dans mcp.env) ; confirmations destructives actives.
 #
-# Lancement (voir scripts/deploy-mcp.sh) :
+# Déploiement : stack « komodo-mcp » dans Komodo.
+# Secours sans Komodo (voir scripts/deploy-mcp.sh) :
 #   docker compose -p komodo-mcp -f mcp/compose.yaml --env-file mcp/mcp.env up -d
 
 services:
   komodo-mcp-server:
-    image: ghcr.io/mp-tool/komodo-mcp-server:${KOMODO_MCP_IMAGE_TAG:-1}
+    image: ghcr.io/gaelgael5/komodo-mcp-server:${KOMODO_MCP_IMAGE_TAG:-1.5.0}
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
-# deploy-mcp.sh — déploie le serveur MCP (agents IA) sur CET hôte,
-# normalement celui du Core.
+# deploy-mcp.sh — SECOURS : déploie le serveur MCP (agents IA) sur CET hôte
+# sans passer par Komodo. En temps normal, déployer la stack « komodo-mcp »
+# depuis Komodo (voir mcp/README.md).
 #
 # Prérequis côté Komodo (voir mcp/README.md) :
 #   - un compte dédié `svc-agents` créé dans l'UI, permissions minimales ;
