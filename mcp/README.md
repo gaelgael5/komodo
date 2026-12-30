@@ -119,8 +119,8 @@ garder minimales.
 
 Automatique : la stack suit le tag `1`, et le workflow de release de
 [`gaelgael5/komodo-mcp-server`](https://github.com/gaelgael5/komodo-mcp-server)
-la redéploie après chaque nouvelle image. Il utilise un compte de service qui
-n'a que le droit *Execute* sur cette stack.
+la redéploie après chaque nouvelle image, par le webhook de la stack. Le
+secret du webhook se règle dans l'UI et dans les secrets GitHub, jamais ici.
 
 Pour revenir en arrière : mettre une version exacte (ex. `1.5.1`) dans
 `KOMODO_MCP_IMAGE_TAG`, puis **Deploy** sur la stack. `scripts/update.sh` ne
