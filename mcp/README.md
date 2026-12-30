@@ -99,7 +99,7 @@ Un client local peut lancer le serveur en stdio avec une clé d'API de
       "command": "docker",
       "args": ["run", "--rm", "-i", "-e", "MCP_TRANSPORT=stdio",
                "-e", "KOMODO_URL", "-e", "KOMODO_API_KEY", "-e", "KOMODO_API_SECRET",
-               "ghcr.io/gaelgael5/komodo-mcp-server:1.5.0"],
+               "ghcr.io/gaelgael5/komodo-mcp-server:1.5.1"],
       "env": {
         "KOMODO_URL": "http://<ip-du-core>:9120",
         "KOMODO_API_KEY": "<clé>",
@@ -117,9 +117,14 @@ garder minimales.
 
 ## Mise à jour
 
-Changer `KOMODO_MCP_IMAGE_TAG` dans [`../syncs/stacks.toml`](../syncs/stacks.toml),
-exécuter le Resource Sync, puis **Deploy** sur la stack. `scripts/update.sh`
-ne touche pas au serveur MCP.
+Automatique : la stack suit le tag `1`, et le workflow de release de
+[`gaelgael5/komodo-mcp-server`](https://github.com/gaelgael5/komodo-mcp-server)
+la redéploie après chaque nouvelle image, par le webhook de la stack. Le
+secret du webhook se règle dans l'UI et dans les secrets GitHub, jamais ici.
+
+Pour revenir en arrière : mettre une version exacte (ex. `1.5.1`) dans
+`KOMODO_MCP_IMAGE_TAG`, puis **Deploy** sur la stack. `scripts/update.sh` ne
+touche pas au serveur MCP.
 
 ## Révocation
 

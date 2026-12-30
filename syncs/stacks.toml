@@ -26,10 +26,17 @@ run_directory = "mcp"
 file_paths = ["compose.yaml"]
 # Lu par compose (--env-file) ET par le conteneur (env_file du compose).
 env_file_path = "mcp.env"
+# Webhook appelé par GitHub après chaque nouvelle image : toujours redéployer,
+# même si les fichiers de ce dépôt n'ont pas changé. Le secret du webhook se
+# règle dans l'UI (dépôt public).
+webhook_force_deploy = true
 # MCP_CONFIRM_DESTRUCTIVE = true : le client MCP demande une confirmation humaine
 # avant une action destructive ; s'il ne sait pas demander, l'action est refusée.
+# Tag 1 : suit la dernière version 1.x. Le workflow de release de
+# gaelgael5/komodo-mcp-server redéploie la stack à chaque nouvelle image.
+# Pour revenir en arrière : mettre une version exacte (ex. 1.5.1), puis Deploy.
 environment = """
-KOMODO_MCP_IMAGE_TAG = 1.5.0
+KOMODO_MCP_IMAGE_TAG = 1
 KOMODO_MCP_PORT = 8000
 TZ = Europe/Paris
 MCP_TRANSPORT = http
