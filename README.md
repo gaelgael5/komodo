@@ -234,9 +234,8 @@ Les agents IA pilotent Komodo via un serveur MCP HTTP déployé par ce dépôt
 Couches de protection : **permissions du compte Komodo dédié**
 (`svc-agents`, le vrai garde-fou), **surface d'outils réduite** aux niveaux
 `komodo:read` + `komodo:operate` (les outils `komodo:admin`, le terminal
-distant et la gestion des clés d'API sont exclus côté serveur). La
-**confirmation humaine** des actions destructives est optionnelle
-(désactivée sur la stack actuelle).
+distant et la gestion des clés d'API sont exclus côté serveur), et
+**confirmation humaine** des actions destructives.
 
 En résumé (procédure détaillée dans [`mcp/README.md`](mcp/README.md)) :
 
