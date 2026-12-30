@@ -9,7 +9,11 @@
 ## Serveur MCP pour les agents IA (voir ../mcp/README.md).
 ## Le nom de la stack DOIT rester "komodo-mcp" : c'est le nom du projet compose
 ## déjà en place, que Komodo reprend sans créer de second conteneur.
-## Prérequis : variable Komodo KOMODO_MCP_KOMODO_URL (Settings → Variables).
+## Prérequis : variables Komodo (Settings → Variables), hors du dépôt public :
+##   KOMODO_MCP_KOMODO_URL     URL du Core vue depuis le conteneur
+##   KOMODO_MCP_BASE_URL       URL publique du serveur MCP
+##   KOMODO_MCP_TRUST_PROXY    IP du reverse proxy
+##   KOMODO_MCP_ALLOWED_HOSTS  hôtes acceptés (en-tête Host)
 [[stack]]
 name = "komodo-mcp"
 description = "Serveur MCP Komodo pour les agents IA"
@@ -22,18 +26,21 @@ run_directory = "mcp"
 file_paths = ["compose.yaml"]
 # Lu par compose (--env-file) ET par le conteneur (env_file du compose).
 env_file_path = "mcp.env"
-# Derrière un nom de domaine : créer la variable KOMODO_MCP_BASE_URL dans Komodo
-# puis ajouter au bloc la ligne  MCP_BASE_URL = [[KOMODO_MCP_BASE_URL]]
+# MCP_CONFIRM_DESTRUCTIVE = false : pas de confirmation humaine avant une action
+# destructive ; les permissions du compte Komodo restent le garde-fou.
 environment = """
 KOMODO_MCP_IMAGE_TAG = 1.5.0
 KOMODO_MCP_PORT = 8000
 TZ = Europe/Paris
 MCP_TRANSPORT = http
 KOMODO_URL = [[KOMODO_MCP_KOMODO_URL]]
-MCP_CONFIRM_DESTRUCTIVE = true
+MCP_CONFIRM_DESTRUCTIVE = false
 MCP_CONFIRM_FALLBACK = deny
 MCP_TOOLS_EXCLUDED_CATEGORIES = user,terminal
 MCP_TOOLS_EXCLUDED_TOOLS = komodo_action_apply,komodo_action_delete,komodo_alerter_apply,komodo_alerter_delete,komodo_build_apply,komodo_build_delete,komodo_builder_apply,komodo_builder_copy,komodo_builder_delete,komodo_builder_rename,komodo_deployment_apply,komodo_deployment_delete,komodo_procedure_apply,komodo_procedure_delete,komodo_repo_apply,komodo_repo_delete,komodo_resource_sync_apply,komodo_resource_sync_delete,komodo_server_action,komodo_server_apply,komodo_server_delete,komodo_stack_apply,komodo_stack_delete,komodo_swarm_apply,komodo_swarm_delete,komodo_tag_apply,komodo_tag_delete,komodo_variable_apply,komodo_variable_delete
+MCP_BASE_URL = [[KOMODO_MCP_BASE_URL]]
+MCP_TRUST_PROXY = [[KOMODO_MCP_TRUST_PROXY]]
+MCP_ALLOWED_HOSTS = [[KOMODO_MCP_ALLOWED_HOSTS]]
 """
 
 ## Exemple 1 : stack dont le compose vit dans un dépôt Git (recommandé —

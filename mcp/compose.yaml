@@ -12,7 +12,7 @@
 #   - configuration par fichier d'env mcp.env, écrit par Komodo (stack
 #     komodo-mcp de ../syncs/stacks.toml) ou par ../dev-deploy.sh mcp (secours) ;
 #   - surface d'outils réduite aux niveaux komodo:read + komodo:operate
-#     (exclusions dans mcp.env) ; confirmations destructives actives.
+#     (exclusions dans mcp.env).
 #
 # Déploiement : stack « komodo-mcp » dans Komodo.
 # Secours sans Komodo (voir scripts/deploy-mcp.sh) :
