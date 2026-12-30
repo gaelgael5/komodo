@@ -28,8 +28,11 @@ file_paths = ["compose.yaml"]
 env_file_path = "mcp.env"
 # MCP_CONFIRM_DESTRUCTIVE = true : le client MCP demande une confirmation humaine
 # avant une action destructive ; s'il ne sait pas demander, l'action est refusée.
+# Tag 1 : suit la dernière version 1.x. Le workflow de release de
+# gaelgael5/komodo-mcp-server redéploie la stack à chaque nouvelle image.
+# Pour revenir en arrière : mettre une version exacte (ex. 1.5.1), puis Deploy.
 environment = """
-KOMODO_MCP_IMAGE_TAG = 1.5.1
+KOMODO_MCP_IMAGE_TAG = 1
 KOMODO_MCP_PORT = 8000
 TZ = Europe/Paris
 MCP_TRANSPORT = http

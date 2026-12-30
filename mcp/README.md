@@ -117,9 +117,14 @@ garder minimales.
 
 ## Mise à jour
 
-Changer `KOMODO_MCP_IMAGE_TAG` dans [`../syncs/stacks.toml`](../syncs/stacks.toml),
-exécuter le Resource Sync, puis **Deploy** sur la stack. `scripts/update.sh`
-ne touche pas au serveur MCP.
+Automatique : la stack suit le tag `1`, et le workflow de release de
+[`gaelgael5/komodo-mcp-server`](https://github.com/gaelgael5/komodo-mcp-server)
+la redéploie après chaque nouvelle image. Il utilise un compte de service qui
+n'a que le droit *Execute* sur cette stack.
+
+Pour revenir en arrière : mettre une version exacte (ex. `1.5.1`) dans
+`KOMODO_MCP_IMAGE_TAG`, puis **Deploy** sur la stack. `scripts/update.sh` ne
+touche pas au serveur MCP.
 
 ## Révocation
 

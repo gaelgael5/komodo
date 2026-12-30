@@ -8,7 +8,7 @@
 #
 # Écarts volontaires par rapport au fichier officiel :
 #   - image construite depuis le fork gaelgael5/komodo-mcp-server (correctifs
-#     de dépendances), épinglée sur une version exacte (pas de latest) ;
+#     de dépendances) ; la stack Komodo suit le tag 1, le secours une version exacte ;
 #   - configuration par fichier d'env mcp.env, écrit par Komodo (stack
 #     komodo-mcp de ../syncs/stacks.toml) ou par ../dev-deploy.sh mcp (secours) ;
 #   - surface d'outils réduite aux niveaux komodo:read + komodo:operate
