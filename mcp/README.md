@@ -16,10 +16,11 @@ expose l'API Komodo aux assistants IA (Claude Code, Claude Desktop, VS Code…).
    (`MCP_TOOLS_EXCLUDED_*` dans `mcp.env`). Il ne reste que
    `komodo:read` (list/info/logs/stats) et `komodo:operate`
    (deploy/start/stop/restart).
-3. **Confirmations destructives** : **désactivées** sur la stack actuelle
-   (`MCP_CONFIRM_DESTRUCTIVE=false`). Avec `true`, les actions sensibles
-   demandent une confirmation humaine dans le client MCP, et sont refusées si
-   le client ne sait pas demander.
+3. **Confirmations destructives** : détruire une stack ou un déploiement, et
+   lancer une procédure, une action ou un Resource Sync demandent une
+   confirmation humaine dans le client MCP (`MCP_CONFIRM_DESTRUCTIVE=true`).
+   Si le client ne sait pas demander, l'action est refusée
+   (`MCP_CONFIRM_FALLBACK=deny`) : la lancer alors dans l'UI Komodo.
 
 S'y ajoute la redaction automatique des secrets dans toutes les sorties
 d'outils (activée par défaut en amont).
