@@ -16,9 +16,10 @@ expose l'API Komodo aux assistants IA (Claude Code, Claude Desktop, VS Code…).
    (`MCP_TOOLS_EXCLUDED_*` dans `mcp.env`). Il ne reste que
    `komodo:read` (list/info/logs/stats) et `komodo:operate`
    (deploy/start/stop/restart).
-3. **Confirmations destructives** : les actions restantes considérées
-   sensibles demandent une confirmation humaine dans le client MCP
-   (`MCP_CONFIRM_DESTRUCTIVE=true`, refus si le client ne sait pas demander).
+3. **Confirmations destructives** : **désactivées** sur la stack actuelle
+   (`MCP_CONFIRM_DESTRUCTIVE=false`). Avec `true`, les actions sensibles
+   demandent une confirmation humaine dans le client MCP, et sont refusées si
+   le client ne sait pas demander.
 
 S'y ajoute la redaction automatique des secrets dans toutes les sorties
 d'outils (activée par défaut en amont).
@@ -41,7 +42,24 @@ Dans l'UI Komodo :
 > s'authentifient en direct avec le compte. Une clé d'API `svc-agents` ne
 > sert qu'au mode stdio (voir plus bas).
 
-## 2. Déployer le serveur MCP (sur l'hôte du Core)
+## 2. Déployer le serveur MCP
+
+Le serveur est la stack `komodo-mcp`, déclarée dans
+[`../syncs/stacks.toml`](../syncs/stacks.toml) : Komodo clone ce dépôt sur
+l'hôte, écrit `mcp/mcp.env` et lance `mcp/compose.yaml`.
+
+1. **Settings → Variables** : créer les quatre variables, qui restent ainsi hors
+   de ce dépôt public :
+   - `KOMODO_MCP_KOMODO_URL` : URL du Core vue depuis le conteneur MCP
+     (ex. `http://192.168.1.10:9120`) ;
+   - `KOMODO_MCP_BASE_URL` : URL publique du serveur MCP ;
+   - `KOMODO_MCP_TRUST_PROXY` : IP du reverse proxy ;
+   - `KOMODO_MCP_ALLOWED_HOSTS` : hôtes acceptés dans l'en-tête `Host`.
+2. Exécuter le Resource Sync, après relecture des changements proposés
+   (voir [`../syncs/README.md`](../syncs/README.md)).
+3. Ouvrir la stack `komodo-mcp` et cliquer sur **Deploy**.
+
+Secours, si Komodo est indisponible (sur l'hôte) :
 
 ```bash
 ./dev-deploy.sh mcp          # questions : URL du Core, port
@@ -80,7 +98,7 @@ Un client local peut lancer le serveur en stdio avec une clé d'API de
       "command": "docker",
       "args": ["run", "--rm", "-i", "-e", "MCP_TRANSPORT=stdio",
                "-e", "KOMODO_URL", "-e", "KOMODO_API_KEY", "-e", "KOMODO_API_SECRET",
-               "ghcr.io/mp-tool/komodo-mcp-server:1"],
+               "ghcr.io/gaelgael5/komodo-mcp-server:1.5.0"],
       "env": {
         "KOMODO_URL": "http://<ip-du-core>:9120",
         "KOMODO_API_KEY": "<clé>",
@@ -98,11 +116,12 @@ garder minimales.
 
 ## Mise à jour
 
-`scripts/update.sh` sur l'hôte met aussi à jour le serveur MCP si
-`mcp/mcp.env` est présent. L'image est épinglée sur le tag majeur `1`.
+Changer `KOMODO_MCP_IMAGE_TAG` dans [`../syncs/stacks.toml`](../syncs/stacks.toml),
+exécuter le Resource Sync, puis **Deploy** sur la stack. `scripts/update.sh`
+ne touche pas au serveur MCP.
 
 ## Révocation
 
 - Couper tous les agents : désactiver le compte `svc-agents` dans l'UI
-  (ou arrêter la stack : `docker compose -p komodo-mcp -f mcp/compose.yaml --env-file mcp/mcp.env down`).
+  (ou **Stop** sur la stack `komodo-mcp`).
 - Révoquer un seul agent en stdio : supprimer sa clé d'API.
