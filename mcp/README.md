@@ -39,9 +39,14 @@ Dans l'UI Komodo :
 3. Ne jamais donner : rôle admin, `Write`, ni de permissions sur les
    ressources sensibles (Resource Syncs, Builders…).
 
-> Pas besoin de clé d'API dans la configuration recommandée : les clients
-> s'authentifient en direct avec le compte. Une clé d'API `svc-agents` ne
-> sert qu'au mode stdio (voir plus bas).
+   `Read` ne suffit pas pour lire les journaux : ajouter `Logs` dans la
+   colonne **Specific** des Servers et Stacks concernés. Laisser **Action** et
+   **Procedure** à `None` : une Action s'exécute avec des droits
+   d'administrateur, quel que soit le compte qui la lance.
+4. Pour un client qui se connecte par clé d'API : page de l'utilisateur →
+   **API Keys** → créer une clé avec une date d'expiration. Garder la clé et le
+   secret dans un gestionnaire de mots de passe : le secret n'est affiché
+   qu'une fois.
 
 ## 2. Déployer le serveur MCP
 
@@ -72,6 +77,25 @@ L'endpoint MCP est alors : `http://<ip-de-l-hote>:8000/mcp`
 
 ## 3. Connecter un client
 
+### Claude (claude.ai) : clé d'API, sans page de login
+
+La connexion ne dure pas une heure mais jusqu'à l'expiration de la clé, et elle
+survit aux redémarrages du serveur (`MCP_AUTH_API_KEY_BEARER=true`, version
+1.5.2 ou plus).
+
+Ajouter un connecteur personnalisé :
+
+- **URL** : `https://<url-publique>/mcp` (HTTPS obligatoire : la clé voyage à
+  chaque requête) ;
+- **Méthode de connexion** : *Clé API* ;
+- **Envoyer en tant que** : `Authorization: Bearer` ;
+- **Clé API** : la clé et le secret, séparés par deux-points et sans espace :
+  `K_xxxx_K:S_xxxx_S`.
+
+L'avertissement « Ce serveur utilise OAuth » est normal : la page de login
+reste disponible pour les autres clients. Pour changer de clé, supprimer le
+connecteur et le recréer.
+
 ### Claude Code
 
 ```bash
@@ -99,7 +123,7 @@ Un client local peut lancer le serveur en stdio avec une clé d'API de
       "command": "docker",
       "args": ["run", "--rm", "-i", "-e", "MCP_TRANSPORT=stdio",
                "-e", "KOMODO_URL", "-e", "KOMODO_API_KEY", "-e", "KOMODO_API_SECRET",
-               "ghcr.io/gaelgael5/komodo-mcp-server:1.5.1"],
+               "ghcr.io/gaelgael5/komodo-mcp-server:1.5.3"],
       "env": {
         "KOMODO_URL": "http://<ip-du-core>:9120",
         "KOMODO_API_KEY": "<clé>",
@@ -122,7 +146,12 @@ Automatique : la stack suit le tag `1`, et le workflow de release de
 la redéploie après chaque nouvelle image, par le webhook de la stack. Le
 secret du webhook se règle dans l'UI et dans les secrets GitHub, jamais ici.
 
-Pour revenir en arrière : mettre une version exacte (ex. `1.5.1`) dans
+Si la version ne change pas après une release, vérifier dans la stack :
+**Webhook Force Deploy** activé, et `KOMODO_MCP_IMAGE_TAG = 1` dans
+l'Environment. Ces réglages viennent de `syncs/stacks.toml`, mais ne
+s'appliquent qu'après exécution du Resource Sync ou saisie dans l'UI.
+
+Pour revenir en arrière : mettre une version exacte (ex. `1.5.2`) dans
 `KOMODO_MCP_IMAGE_TAG`, puis **Deploy** sur la stack. `scripts/update.sh` ne
 touche pas au serveur MCP.
 
@@ -130,4 +159,5 @@ touche pas au serveur MCP.
 
 - Couper tous les agents : désactiver le compte `svc-agents` dans l'UI
   (ou **Stop** sur la stack `komodo-mcp`).
-- Révoquer un seul agent en stdio : supprimer sa clé d'API.
+- Révoquer un seul agent connecté par clé (connecteur ou stdio) : supprimer sa
+  clé d'API dans Komodo.

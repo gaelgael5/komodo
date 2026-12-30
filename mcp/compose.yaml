@@ -20,7 +20,7 @@
 
 services:
   komodo-mcp-server:
-    image: ghcr.io/gaelgael5/komodo-mcp-server:${KOMODO_MCP_IMAGE_TAG:-1.5.1}
+    image: ghcr.io/gaelgael5/komodo-mcp-server:${KOMODO_MCP_IMAGE_TAG:-1.5.3}
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
