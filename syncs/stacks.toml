@@ -32,15 +32,18 @@ env_file_path = "mcp.env"
 webhook_force_deploy = true
 # MCP_CONFIRM_DESTRUCTIVE = true : le client MCP demande une confirmation humaine
 # avant une action destructive ; s'il ne sait pas demander, l'action est refusée.
+# MCP_AUTH_API_KEY_BEARER = true : un client peut aussi se connecter avec une clé
+# d'API Komodo, envoyée en en-tête (voir ../mcp/README.md). La clé n'est jamais ici.
 # Tag 1 : suit la dernière version 1.x. Le workflow de release de
 # gaelgael5/komodo-mcp-server redéploie la stack à chaque nouvelle image.
-# Pour revenir en arrière : mettre une version exacte (ex. 1.5.1), puis Deploy.
+# Pour revenir en arrière : mettre une version exacte (ex. 1.5.2), puis Deploy.
 environment = """
 KOMODO_MCP_IMAGE_TAG = 1
 KOMODO_MCP_PORT = 8000
 TZ = Europe/Paris
 MCP_TRANSPORT = http
 KOMODO_URL = [[KOMODO_MCP_KOMODO_URL]]
+MCP_AUTH_API_KEY_BEARER = true
 MCP_CONFIRM_DESTRUCTIVE = true
 MCP_CONFIRM_FALLBACK = deny
 MCP_TOOLS_EXCLUDED_CATEGORIES = user,terminal
