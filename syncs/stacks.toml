@@ -29,7 +29,7 @@ env_file_path = "mcp.env"
 # MCP_CONFIRM_DESTRUCTIVE = true : le client MCP demande une confirmation humaine
 # avant une action destructive ; s'il ne sait pas demander, l'action est refusée.
 environment = """
-KOMODO_MCP_IMAGE_TAG = 1.5.0
+KOMODO_MCP_IMAGE_TAG = 1.5.1
 KOMODO_MCP_PORT = 8000
 TZ = Europe/Paris
 MCP_TRANSPORT = http

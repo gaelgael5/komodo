@@ -99,7 +99,7 @@ Un client local peut lancer le serveur en stdio avec une clé d'API de
       "command": "docker",
       "args": ["run", "--rm", "-i", "-e", "MCP_TRANSPORT=stdio",
                "-e", "KOMODO_URL", "-e", "KOMODO_API_KEY", "-e", "KOMODO_API_SECRET",
-               "ghcr.io/gaelgael5/komodo-mcp-server:1.5.0"],
+               "ghcr.io/gaelgael5/komodo-mcp-server:1.5.1"],
       "env": {
         "KOMODO_URL": "http://<ip-du-core>:9120",
         "KOMODO_API_KEY": "<clé>",
